@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ремонт турбин и ГУР</title>
+<meta name="claude:search" content="Сайт мастерской по ремонту турбокомпрессоров и гидроусилителей руля (ГУР) грузовых автомобилей. Посетитель отмечает симптомы поломки, сразу видит вероятную причину, ориентировочную цену и срок, затем отправляет заявку. Оформлен как технический паспорт: белый лист, сетка чертежа, графитовый текст и красный акцент цвета жидкости ГУР, линейный чертёж турбины в разрезе. Лендинг автосервиса, калькулятор ремонта.">
+<meta name="description" content="Ремонт турбокомпрессоров и ГУР грузовых автомобилей. Дефектовка на стенде, балансировка картриджа, ремонт насосов и рулевых механизмов. Цена согласуется до начала работ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1317);--ink:light-dark(#121517,#e6eaed);--mute:light-dark(#55606a,#98a5af);
+--fill:light-dark(#f1f3f4,#151c21);--rule:light-dark(#d3d9dd,#25303a);--grid:light-dark(#e9edf0,#141b20);
+--red:light-dark(#cf2a1f,#ff5b4f);--redbg:light-dark(#fbe9e7,#2a1514);
+--deep:#1b2a33;--deepink:#e9eef1;--deepmute:#a3b3bd;
+--cond:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.05;margin:0 0 .45em;hyphens:auto;-webkit-hyphens:auto}
+h1{font-size:clamp(32px,4.2vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+svg{max-width:100%;height:auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.deep{background:var(--deep);color:var(--deepink)}
+.deep .mute{color:var(--deepmute)}
+.fill{background:var(--fill)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* buttons: default / hover / active / focus / disabled */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:2px solid var(--red);border-radius:4px;background:var(--red);color:#fff;font:600 16px/1.1 var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,transform .05s;text-align:center}
+.btn:hover{background:light-dark(#b0221a,#ff7469);border-color:light-dark(#b0221a,#ff7469)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn[aria-disabled=true]{background:var(--fill);border-color:var(--rule);color:var(--mute);cursor:not-allowed;transform:none}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+.deep .btn.line{color:var(--deepink);border-color:var(--deepink)}
+.deep .btn.line:hover{background:var(--deepink);color:var(--deep)}
+
+/* top */
+.strip{background:var(--deep);color:var(--deepmute);font-size:14px;padding:6px max(4vw,16px)}
+.strip .in{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.strip a{color:var(--deepink);text-decoration:none;font-weight:500}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:8px max(4vw,16px);min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px/1 var(--cond);white-space:nowrap}
+.logo small{display:block;font:500 12px/1.2 var(--sans);color:var(--mute)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:4px}
+.links a:hover{background:var(--fill)}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:960px){.links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:380px){.logo small{display:none}}
+
+/* hero */
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--rule)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead{font-size:18px;color:var(--mute);max-width:52ch}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin:26px 0 24px}
+.spec div{padding:12px 12px 0 0}
+.spec b{display:block;font:600 26px/1.1 var(--cond)}
+.spec span{font-size:14px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.spec{grid-template-columns:minmax(0,1fr)}.spec div{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}.spec b{font-size:20px;flex:none}}
+
+/* diagnostic tool */
+.tool{background:var(--bg);border:2px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--rule)}
+.tool-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.tool-hd h3{margin:0;font-size:20px}
+.tool-hd span{font:500 13px/1 var(--mono);color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.seg button{min-height:48px;border:0;background:var(--fill);color:var(--mute);font:600 16px/1 var(--sans);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+.seg button:hover{color:var(--ink)}
+.tool-body{padding:16px}
+.q{font-size:14px;color:var(--mute);margin:0 0 10px}
+.syms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.syms button{min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;background:var(--bg);color:var(--ink);font:500 15px/1.25 var(--sans);cursor:pointer;text-align:left}
+.syms button:hover{border-color:var(--ink)}
+.syms button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{border-top:1px dashed var(--rule);padding-top:14px;min-height:170px}
+.empty{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;color:var(--mute);font-size:15px;padding:14px;background:var(--fill);border-radius:4px}
+.empty svg{width:44px;height:44px}
+.cause{margin:0 0 12px;padding:0;list-style:none}
+.cause li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.cause li strong{font-weight:600}
+.cause li em{font-style:normal;font:500 14px/1.4 var(--mono);color:var(--red);white-space:nowrap}
+.cause li span{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.tot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.tot b{font:600 22px/1.1 var(--cond)}
+.tot small{display:block;font-size:13px;color:var(--mute)}
+.alert{margin:0 0 12px;padding:10px 12px;background:var(--redbg);border-left:3px solid var(--red);font-size:14px;border-radius:2px}
+
+/* catalog */
+.cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:24px}
+.cat h3{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin:0}
+.cat h3 svg{width:30px;height:30px;flex:none}
+.ops{width:100%;border-collapse:collapse;font-size:15px}
+.ops td{padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ops td:nth-child(2){padding:11px 12px;color:var(--mute);white-space:nowrap;font-size:14px}
+.ops td:last-child{text-align:right;white-space:nowrap;font:500 15px/1.5 var(--mono)}
+.ops small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.cat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ops td:nth-child(2){display:none}.ops small.t{display:block}}
+.ops small.t{display:none}
+
+/* drawing */
+.draw .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.parts{list-style:none;margin:0;padding:0;counter-reset:p}
+.parts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;padding:10px 0;border-bottom:1px solid #ffffff22}
+.parts li i{font:500 14px/28px var(--mono);font-style:normal;text-align:center;width:28px;height:28px;border:1.5px solid var(--deepink);border-radius:50%}
+.parts strong{display:block;font-weight:600}
+.parts span{font-size:14px;color:var(--deepmute)}
+@media(max-width:860px){.draw .in{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}
+.steps li{padding:14px 16px 0 0;border-right:1px solid var(--rule);padding-left:14px}
+.steps li:first-child{padding-left:0}.steps li:last-child{border-right:0}
+.steps b{display:block;font:600 19px/1.2 var(--cond);margin-bottom:6px}
+.steps p{font-size:14px;color:var(--mute);margin:0}
+.steps time{display:block;font:500 13px/1 var(--mono);color:var(--red);margin-bottom:8px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li:first-child{padding:12px 0;border-right:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 14px}.steps time{margin:3px 0 0}.steps b,.steps p{grid-column:2}.steps time{grid-row:1/3}}
+
+/* brands */
+.brands{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.brands li{flex:1 1 140px;padding:14px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font:600 18px/1.2 var(--cond);text-align:center}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px)}
+details{border-bottom:1px solid var(--rule)}
+details:first-child{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:15px 40px 15px 0;font-weight:600;font-size:17px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:10px;height:10px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg);transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg);top:27px}
+details p{color:var(--mute)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px)}
+.ci{list-style:none;margin:18px 0 0;padding:0}
+.ci li{padding:12px 0;border-top:1px solid #ffffff22}
+.ci span{display:block;font-size:13px;color:var(--deepmute)}
+.ci a,.ci strong{font-size:19px;font-weight:600;color:var(--deepink);text-decoration:none;overflow-wrap:anywhere}
+.ci a:hover{text-decoration:underline}
+form{background:var(--bg);color:var(--ink);border-radius:6px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+form h3{margin:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fld{display:grid;gap:5px;font-size:14px;font-weight:500}
+.fld input,.fld select,.fld textarea{font:16px/1.4 var(--sans);min-height:48px;padding:11px 12px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.fld input:hover,.fld select:hover,.fld textarea:hover{border-color:var(--mute)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--rule)}
+.fld textarea{min-height:92px;resize:vertical}
+.fld .err{display:none;color:var(--red);font-size:13px;font-weight:400}
+.fld.bad input{border-color:var(--red)}
+.fld.bad .err{display:block}
+.fld .cnt{font-weight:400;color:var(--mute);font-size:12px;justify-self:end}
+.chosen{font-size:14px;background:var(--fill);padding:10px 12px;border-radius:4px;overflow-wrap:anywhere}
+.chosen:empty{display:none}
+.ok{display:none;padding:14px;border-left:3px solid var(--red);background:var(--fill);border-radius:2px;overflow-wrap:anywhere}
+.ok.show{display:block}
+.ok a{color:var(--red);font-weight:600}
+@media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0c1216;color:#8e9ba4;font-size:14px;padding:22px max(4vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="in"><span>Ремонт турбин и ГУР грузовых автомобилей · Пн–Пт 8–19, Сб 9–16</span><a href="tel:+79000000000">+7 900 000-00-00</a></div></div>
+<header>
+<nav>
+ <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 16 C14 10 13 7 12 4 M16 16 C22 14 25 13 28 12 M16 16 C18 22 19 25 20 28 M16 16 C10 18 7 19 4 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="16" r="3.5" fill="#cf2a1f"/></svg><span>ТурбоГУР<small>сервис для грузовиков</small></span></a>
+ <div class="links"><a href="#diag">Подбор по симптомам</a><a href="#services">Работы и цены</a><a href="#device">Что внутри</a><a href="#process">Как работаем</a><a href="#faq">Вопросы</a></div>
+ <a class="btn" href="#contacts">Заявка</a>
+</nav>
+</header>
+
+<section class="hero band" id="top">
+ <div class="in">
+  <div>
+   <h1>Ремонт турбокомпрессоров и ГУР для грузовых автомобилей</h1>
+   <p class="lead">Дефектуем на стенде, балансируем картридж, восстанавливаем насосы и рулевые механизмы тягачей, самосвалов и автобусов. Смету согласуем до начала работ.</p>
+   <div class="spec">
+    <div><b>1–3 дня</b><span>типовой ремонт турбины</span></div>
+    <div><b>2 часа</b><span>диагностика ГУР</span></div>
+    <div><b>13 марок</b><span>Европа, Россия, Китай</span></div>
+   </div>
+   <div class="cta"><a class="btn" href="#contacts">Записаться на диагностику</a><a class="btn line" href="tel:+79000000000">Позвонить мастеру</a></div>
+  </div>
+
+  <div class="tool" id="diag">
+   <div class="tool-hd"><h3>Что с машиной?</h3><span>предварительная оценка</span></div>
+   <div class="seg" role="group" aria-label="Агрегат">
+    <button type="button" id="uTurbo" aria-pressed="true">Турбина</button>
+    <button type="button" id="uGur" aria-pressed="false">ГУР</button>
+   </div>
+   <div class="tool-body">
+    <p class="q">Отметьте всё, что замечаете:</p>
+    <ul class="syms" id="syms"></ul>
+    <div class="res" id="res" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="services">
+ <div class="in">
+  <h2>Работы и цены</h2>
+  <p class="mute">Цены за работу без запчастей. Итог зависит от износа и называется после дефектовки.</p>
+  <div class="cat">
+   <div>
+    <h3><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15 C13 10 12 7 11 4 M15 15 C20 13 23 12 26 11 M15 15 C17 20 18 23 19 26 M15 15 C10 17 7 18 4 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>Турбокомпрессоры</h3>
+    <table class="ops"><tbody id="opsT"></tbody></table>
+   </div>
+   <div>
+    <h3><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 15h6M22 15h6M15 22v6" stroke="currentColor" stroke-width="2"/></svg>Гидроусилитель руля</h3>
+    <table class="ops"><tbody id="opsG"></tbody></table>
+   </div>
+  </div>
+  <p class="note">Цены, сроки и контакты на странице примерные, их нужно заменить на свои.</p>
+ </div>
+</section>
+
+<section class="band deep draw" id="device">
+ <div class="in">
+  <svg viewBox="0 0 640 400" role="img" aria-label="Чертёж турбокомпрессора в разрезе с отмеченными узлами">
+   <g fill="none" stroke="#e9eef1" stroke-width="2" stroke-linejoin="round">
+    <path d="M40 200 C40 110 110 58 180 66 C250 74 276 130 276 200 C276 270 250 326 180 334 C110 342 40 290 40 200Z"/>
+    <path d="M96 38 H176 V70 M96 38 V72" />
+    <rect x="86" y="26" width="100" height="14" rx="2"/>
+    <ellipse cx="140" cy="200" rx="74" ry="80"/>
+    <ellipse cx="140" cy="200" rx="60" ry="66" stroke-dasharray="4 4" stroke="#7f939f"/>
+    <path d="M140 200 C130 168 124 150 116 136 M140 200 C170 186 188 176 204 170 M140 200 C156 230 160 250 164 266 M140 200 C110 212 92 222 78 228 M140 200 C116 182 104 166 92 154 M140 200 C174 206 194 214 206 226"/>
+    <rect x="262" y="150" width="104" height="100" rx="6"/>
+    <rect x="300" y="116" width="28" height="36" rx="2"/>
+    <rect x="292" y="106" width="44" height="10" rx="2"/>
+    <path d="M300 250 v26 h28 v-26"/>
+    <path d="M366 200 C366 116 420 72 486 78 C556 86 600 140 600 200 C600 262 556 316 486 322 C420 328 366 284 366 200Z"/>
+    <ellipse cx="486" cy="200" rx="64" ry="70" stroke="#ff5b4f"/>
+    <path d="M486 200 V138 M486 200 L546 182 M486 200 L524 252 M486 200 L436 246 M486 200 L432 162" stroke="#ff5b4f"/>
+    <path d="M446 322 V356 H530 V318"/>
+    <rect x="432" y="356" width="112" height="14" rx="2"/>
+   </g>
+   <rect x="200" y="194" width="300" height="12" rx="6" fill="#e9eef1"/>
+   <rect x="286" y="186" width="16" height="28" rx="2" fill="#ff5b4f"/>
+   <rect x="326" y="186" width="16" height="28" rx="2" fill="#ff5b4f"/>
+   <g stroke="#a3b3bd" stroke-width="1" stroke-dasharray="3 3"><path d="M20 200 H620"/></g>
+   <g font-family="IBM Plex Mono, monospace" font-size="14" fill="#1b2a33" text-anchor="middle">
+    <g id="callouts"></g>
+   </g>
+  </svg>
+  <div>
+   <h2>Что внутри и что мы чиним</h2>
+   <ol class="parts" id="parts"></ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="process">
+ <div class="in">
+  <h2>Как проходит ремонт</h2>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section class="band fill" id="brands-s">
+ <div class="in">
+  <h2>Марки грузовиков</h2>
+  <p class="mute">Нет вашей марки в списке? Позвоните: турбины Garrett, BorgWarner, Holset, Mitsubishi и насосы ZF стоят на большинстве грузовиков.</p>
+  <ul class="brands" id="brands"></ul>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="in faq">
+  <div><h2>Вопросы, которые задают чаще всего</h2><p class="mute">Не нашли ответа? Мастер ответит по телефону.</p></div>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<section class="band deep contact" id="contacts">
+ <div class="in">
+  <div>
+   <h2>Записаться на ремонт</h2>
+   <p class="mute">Привозите снятый агрегат или машину целиком. Мастер перезвонит, уточнит модель и назовёт срок.</p>
+   <ul class="ci">
+    <li><span>Телефон</span><a href="tel:+79000000000">+7 900 000-00-00</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/79000000000">wa.me/79000000000</a></li>
+    <li><span>Адрес</span><strong>Промышленная ул., 1, въезд для фур со двора</strong></li>
+    <li><span>Режим работы</span><strong>Пн–Пт 8:00–19:00, Сб 9:00–16:00</strong></li>
+   </ul>
+  </div>
+  <form id="f" novalidate>
+   <h3>Заявка</h3>
+   <div class="chosen" id="chosen"></div>
+   <div class="row2">
+    <label class="fld" id="wName">Имя<input id="fname" name="fname" autocomplete="name" maxlength="60"><span class="err">Как к вам обращаться?</span></label>
+    <label class="fld" id="wPhone">Телефон<input id="fphone" name="fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" maxlength="20"><span class="err">Нужен номер из 10–11 цифр</span></label>
+   </div>
+   <div class="row2">
+    <label class="fld">Агрегат<select id="funit" name="funit"><option>Турбина</option><option>Насос ГУР</option><option>Рулевой механизм</option><option>Не знаю, нужна диагностика</option></select></label>
+    <label class="fld">Марка и модель<input id="ftruck" name="ftruck" placeholder="Например, Volvo FH 460" maxlength="80"></label>
+   </div>
+   <label class="fld">Комментарий<textarea id="fmsg" name="fmsg" maxlength="500" placeholder="Пробег, когда началось, что уже меняли"></textarea><span class="cnt" id="cnt">0 / 500</span></label>
+   <button class="btn" type="submit" id="send">Отправить заявку</button>
+   <div class="ok" id="ok" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<footer><div class="in"><span>© <span id="yr"></span> ТурбоГУР. Ремонт турбокомпрессоров и гидроусилителей руля грузовых автомобилей.</span><a href="#top">Наверх</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+
+/* symptom → cause, price from, days */
+const DATA={
+ turbo:{label:'Турбина',syms:[
+  {s:'Сизый дым из выхлопа',c:'Износ уплотнений вала, масло уходит в впуск',p:12000,d:2},
+  {s:'Чёрный дым, не тянет',c:'Падение наддува: износ крыльчатки или заклинивший актуатор',p:14000,d:2},
+  {s:'Свист или вой на разгоне',c:'Износ подшипников, люфт ротора',p:12000,d:2},
+  {s:'Скрежет, металлический звук',c:'Крыльчатка задевает корпус, нужна срочная дефектовка',p:16000,d:3,u:true},
+  {s:'Масло в интеркулере',c:'Износ уплотнения со стороны компрессора',p:12000,d:2},
+  {s:'Ошибка по наддуву на панели',c:'Залипание геометрии VGT или неисправность актуатора',p:18000,d:3}]},
+ gur:{label:'ГУР',syms:[
+  {s:'Тугой руль',c:'Насос не держит давление, износ ротора или клапана',p:7000,d:1},
+  {s:'Гул или вой насоса',c:'Износ подшипника насоса или подсос воздуха',p:7000,d:1},
+  {s:'Течь жидкости',c:'Сальники насоса или рулевого механизма',p:5000,d:1},
+  {s:'Люфт руля',c:'Износ пары винт–гайка рулевого механизма',p:15000,d:3},
+  {s:'Руль тянет в сторону',c:'Неисправен распределитель рулевого механизма',p:15000,d:3},
+  {s:'Пена в бачке',c:'Подсос воздуха, смешанные жидкости',p:3000,d:1}]}
+};
+let unit='turbo',sel=new Set();
+
+function renderSyms(){
+ $('uTurbo').setAttribute('aria-pressed',unit==='turbo');
+ $('uGur').setAttribute('aria-pressed',unit==='gur');
+ $('syms').innerHTML=DATA[unit].syms.map((x,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${sel.has(i)}">${esc(x.s)}</button></li>`).join('');
+ renderRes();
+}
+function renderRes(){
+ const list=[...sel].map(i=>DATA[unit].syms[i]);
+ if(!list.length){
+  $('res').innerHTML=`<div class="empty"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M15 22h14M22 15v14" stroke="currentColor" stroke-width="2"/></svg><span>Выберите хотя бы один симптом, и здесь появятся вероятные причины, цена работ и срок.</span></div>
+  <div class="tot" style="margin-top:14px"><div><b>—</b><small>ориентир по цене</small></div><button class="btn" type="button" disabled>Записаться с этим списком</button></div>`;
+  return;
+ }
+ const price=Math.max(...list.map(x=>x.p)),days=Math.max(...list.map(x=>x.d)),urgent=list.some(x=>x.u);
+ $('res').innerHTML=(urgent?`<p class="alert">Металлический звук: лучше не ездить. Обломки крыльчатки могут попасть в двигатель.</p>`:'')+
+  `<ul class="cause">${list.map(x=>`<li><strong>${esc(x.s)}</strong><em>от ${rub(x.p)}</em><span>${esc(x.c)}</span></li>`).join('')}</ul>
+  <div class="tot"><div><b>от ${rub(price)} · ${days} ${days===1?'день':'дня'}</b><small>точная цена после дефектовки</small></div><button class="btn" type="button" id="toForm">Записаться с этим списком</button></div>`;
+}
+$('syms').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);
+ b.setAttribute('aria-pressed',sel.has(i));renderRes();
+});
+const setUnit=u=>{if(u===unit)return;unit=u;sel=new Set();renderSyms()};
+$('uTurbo').addEventListener('click',()=>setUnit('turbo'));
+$('uGur').addEventListener('click',()=>setUnit('gur'));
+$('res').addEventListener('click',e=>{
+ if(e.target.id!=='toForm')return;
+ const list=[...sel].map(i=>DATA[unit].syms[i].s);
+ $('chosen').textContent=`${DATA[unit].label}: ${list.join(', ')}`;
+ $('funit').value=unit==='turbo'?'Турбина':'Насос ГУР';
+ $('contacts').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ setTimeout(()=>$('fname').focus({preventScroll:true}),400);
+});
+renderSyms();
+
+const opsT=[['Дефектовка турбины','2 ч',1500],['Ремонт с заменой ремкомплекта','1–2 дня',12000],['Замена картриджа','1 день',6000],['Балансировка ротора','3 ч',4000],['Ремонт геометрии VGT и актуатора','2–3 дня',18000],['Снятие и установка на машине','4 ч',5000]];
+const opsG=[['Диагностика системы ГУР','2 ч',1500],['Ремонт насоса ГУР','1 день',7000],['Ремонт рулевого механизма','2–3 дня',15000],['Замена сальников','4 ч',5000],['Промывка и замена жидкости','2 ч',3000],['Устранение люфта руля','1–2 дня',9000]];
+const ops=a=>a.map(([n,t,p])=>`<tr><td>${n}<small class="t">${t}</small></td><td>${t}</td><td>от ${rub(p)}</td></tr>`).join('');
+$('opsT').innerHTML=ops(opsT);$('opsG').innerHTML=ops(opsG);
+
+const parts=[['Корпус компрессора','трещины, задиры от крыльчатки',140,46],['Крыльчатка компрессора','погнутые лопатки, эрозия',150,140],['Подвод масла','закоксовка, низкое давление',314,96],['Подшипники и вал','люфт, износ, перегрев',314,300],['Колесо турбины','прогар, трещины лопаток',540,130],['Выпускной фланец','коробление, течь газов',488,384]];
+$('parts').innerHTML=parts.map(([h,d],i)=>`<li><i>${i+1}</i><div><strong>${h}</strong><span>${d}</span></div></li>`).join('');
+$('callouts').innerHTML=parts.map(([,, x,y],i)=>`<circle cx="${x}" cy="${y}" r="13" fill="#e9eef1" stroke="#ff5b4f" stroke-width="2"/><text x="${x}" y="${y+5}">${i+1}</text>`).join('');
+
+const steps=[['Приём','15 мин','Записываем симптомы, пробег, что меняли раньше.'],['Дефектовка','2–3 ч','Разбираем, меряем люфты, проверяем на стенде.'],['Смета','в тот же день','Присылаем цену и фото дефектов. Без согласия не начинаем.'],['Ремонт','1–3 дня','Меняем изношенное, балансируем, собираем.'],['Выдача','после стенда','Проверка, рекомендации по маслу и жидкости, гарантия.']];
+$('steps').innerHTML=steps.map(([h,t,p])=>`<li><time>${t}</time><b>${h}</b><p>${p}</p></li>`).join('');
+
+$('brands').innerHTML=['КАМАЗ','МАЗ','MAN','Mercedes-Benz','Volvo','Scania','DAF','Iveco','Renault Trucks','Shacman','Howo','FAW','Foton'].map(b=>`<li>${b}</li>`).join('');
+
+const faq=[['Можно привезти только турбину, без машины?','Да. Снятый агрегат принимаем на ремонт. Если нужно, снимем и поставим сами.'],['Что выгоднее: ремонт или новая турбина?','Если корпуса целы, ремонт обычно заметно дешевле. После дефектовки честно скажем, есть ли смысл ремонтировать.'],['Почему турбина ломается снова?','Чаще всего из-за масла: грязного, неподходящего или с низким давлением. Перед установкой проверяем подачу и слив масла.'],['Какую жидкость заливать в ГУР?','Ту, что указал производитель грузовика. Смешивать разные жидкости нельзя: это ускоряет износ насоса и сальников.'],['Работаете с автопарками и юрлицами?','Да, по договору, с безналичной оплатой и закрывающими документами.']];
+$('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+/* form */
+const WA='79000000000';
+$('fmsg').addEventListener('input',()=>$('cnt').textContent=`${$('fmsg').value.length} / 500`);
+const digits=s=>s.replace(/\D/g,'');
+for(const [w,id] of [['wName','fname'],['wPhone','fphone']])$(id).addEventListener('input',()=>$(w).classList.remove('bad'));
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('fname').value.trim(),p=$('fphone').value.trim(),d=digits(p).length;
+ $('wName').classList.toggle('bad',!n);
+ $('wPhone').classList.toggle('bad',d<10||d>11);
+ const bad=document.querySelector('.fld.bad input');
+ if(bad){bad.focus();$('ok').classList.remove('show');return}
+ const text=['Заявка на ремонт',`Имя: ${n}`,`Телефон: ${p}`,`Агрегат: ${$('funit').value}`,$('ftruck').value.trim()&&`Машина: ${$('ftruck').value.trim()}`,$('chosen').textContent&&`Симптомы: ${$('chosen').textContent}`,$('fmsg').value.trim()&&`Комментарий: ${$('fmsg').value.trim()}`].filter(Boolean).join('\n');
+ const ok=$('ok');
+ ok.textContent='Заявка собрана. Отправьте её одним нажатием: ';
+ const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;a.textContent='открыть WhatsApp';
+ ok.append(a,document.createTextNode(' или позвоните: +7 900 000-00-00.'));
+ ok.classList.add('show');
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
