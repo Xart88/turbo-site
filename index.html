@@ -2,10 +2,30 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ремонт турбин и ГУР</title>
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Ремонт турбин и ГУР грузовиков | ТурбоГУР</title>
 <meta name="claude:search" content="Сайт мастерской по ремонту турбокомпрессоров и гидроусилителей руля (ГУР) грузовых автомобилей. Посетитель отмечает симптомы поломки, видит вероятную причину, цену и срок, смотрит прайс и отправляет заявку. Светлый студийный стиль: серо-белый фон, крупный чёрный гротеск, мелкие моноширинные подписи капсом, ярко-синий акцент, штриховые линейки между блоками и тёмная секция с большим скруглённым фото. Лендинг автосервиса.">
 <meta name="description" content="Ремонт турбокомпрессоров и ГУР грузовых автомобилей. Дефектовка на стенде, балансировка картриджа, ремонт насосов и рулевых механизмов. Цена согласуется до начала работ.">
+<link rel="canonical" href="https://xart88.github.io/turbo-site/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ТурбоГУР">
+<meta property="og:url" content="https://xart88.github.io/turbo-site/">
+<meta property="og:title" content="Ремонт турбин и ГУР грузовиков">
+<meta property="og:description" content="Отметьте симптомы и узнайте вероятную причину, цену и срок ремонта. Смета до начала работ.">
+<meta property="og:image" content="https://xart88.github.io/turbo-site/img/og.jpg">
+<meta property="og:image:width" content="746">
+<meta property="og:image:height" content="392">
+<meta property="og:image:alt" content="Турбокомпрессор грузовика на верстаке в мастерской">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eceef0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<!-- Телефон, адрес и режим работы добавить сюда, когда появятся настоящие -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"ТурбоГУР","url":"https://xart88.github.io/turbo-site/","image":"https://xart88.github.io/turbo-site/img/og.jpg","description":"Ремонт турбокомпрессоров и гидроусилителей руля грузовых автомобилей."}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -66,7 +86,7 @@ header{display:flex;align-items:center;gap:20px;padding:14px clamp(16px,3.5vw,48
 .stage img{width:100%;height:auto;aspect-ratio:746/330;object-fit:cover;object-position:50% 40%}
 .promo{position:absolute;left:clamp(12px,2.5vw,28px);bottom:clamp(12px,2.5vw,28px);background:var(--blue);color:#fff;border-radius:var(--rs);padding:20px;width:min(300px,calc(100% - 24px))}
 .promo b{display:block;font:500 22px/1.15 var(--sans);letter-spacing:-.02em;margin-bottom:16px}
-.since{position:absolute;right:clamp(12px,2.5vw,28px);bottom:clamp(12px,2.5vw,28px);color:#fff;opacity:.85}
+.since{position:absolute;right:clamp(12px,2.5vw,28px);bottom:clamp(12px,2.5vw,28px);background:#fff;color:#0b0d10;border-radius:99px;padding:8px 16px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero-l .arr{display:none}.stage img{aspect-ratio:4/3}}
 @media(max-width:520px){.since{display:none}.stage img{aspect-ratio:3/4;object-position:60% 50%}}
 
@@ -124,10 +144,10 @@ header{display:flex;align-items:center;gap:20px;padding:14px clamp(16px,3.5vw,48
 .dk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:30px}
 .shot{position:relative;border-radius:40px 40px 40px 120px;overflow:hidden;background:#15181c;min-height:340px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stat{position:absolute;left:20px;bottom:20px;background:#fff;color:#0b0d10;border-radius:var(--rs);padding:14px 16px;min-width:190px}
+.stat{position:absolute;right:20px;bottom:20px;background:#fff;color:#0b0d10;border-radius:var(--rs);padding:14px 16px;min-width:190px}
 .stat b{display:block;font:500 34px/1 var(--sans);letter-spacing:-.03em}
 .stat .bar{height:6px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--blue) 0 3px,transparent 3px 6px)}
-.big{position:absolute;right:20px;top:18px;font:500 clamp(28px,4vw,46px)/1 var(--sans);letter-spacing:-.03em;color:#fff;text-shadow:0 2px 20px #0008}
+.stat .term{display:flex;justify-content:space-between;gap:16px;margin-top:10px;color:#5b6168}.stat .term span:last-child{color:#0b0d10}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;background:var(--dark2);border-radius:var(--rs);padding:16px 18px}
 .steps .n{grid-row:1/3;font:500 13px/1.6 var(--mono);color:#6c8dff}
@@ -174,9 +194,20 @@ form{background:var(--card);border-radius:var(--r);padding:clamp(18px,2.5vw,30px
 .ok.show{display:block}
 .ok a{color:light-dark(#1554e0,#8fb0ff);font-weight:600}
 form .btn{justify-self:start}
+form .hint{margin:0;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
 footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding:22px clamp(16px,3.5vw,48px);border-top:1px solid var(--line);color:var(--mute)}
+
+.dock{display:none}
+@media(max-width:560px){
+html{scroll-padding-bottom:90px}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.dock .btn{justify-content:center;gap:8px;min-height:48px;padding:0 12px}
+.dock .wa{background:var(--card);color:var(--ink);border:1px solid var(--line)}.dock .wa:hover{border-color:var(--ink)}
+body:has(.fld :focus) .dock{display:none}
+}
 </style>
 </head>
 <body>
@@ -201,7 +232,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
  <div class="stage">
   <img src="img/hero.webp" width="746" height="410" alt="Турбокомпрессор грузовика на верстаке в мастерской, на фоне тягач" fetchpriority="high">
   <div class="promo"><b>Турбина свистит?<br>Руль стал тугим?</b><a class="btn w" href="#diag">Узнать цену ремонта<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></a></div>
-  <span class="since mono">(Диагностика в день обращения)</span>
+  <span class="since mono">Диагностика в день обращения</span>
  </div>
 </section>
 
@@ -247,8 +278,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
   <span class="lab mono" style="color:#a2a9b1">Как работаем</span>
   <h2><span class="g">Дефектовка — не опция.</span><br>Это наш стандарт.</h2>
   <div class="dk">
-   <div class="shot"><img src="img/stand.webp" width="446" height="315" loading="lazy" alt="Проверка турбины на стенде"><span class="big">1–3 дня</span>
-    <div class="stat"><span class="mono" style="color:#5b6168">Типовой ремонт турбины</span><b>от 12 000 ₽</b><div class="bar"></div></div></div>
+   <div class="shot"><img src="img/stand.webp" width="446" height="315" loading="lazy" alt="Проверка турбины на стенде">
+    <div class="stat"><span class="mono" style="color:#5b6168">Типовой ремонт турбины</span><b>от 12 000 ₽</b><div class="bar"></div><div class="term mono"><span>Срок</span><span>1–3 дня</span></div></div></div>
    <ol class="steps" id="steps"></ol>
   </div>
  </div>
@@ -292,7 +323,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     <label class="fld"><span class="mono">Марка и модель</span><input id="ftruck" name="ftruck" placeholder="Например, Volvo FH 460" maxlength="80"></label>
    </div>
    <label class="fld"><span class="mono">Комментарий</span><textarea id="fmsg" name="fmsg" maxlength="500" placeholder="Пробег, когда началось, что уже меняли"></textarea><span class="cnt" id="cnt">0 / 500</span></label>
-   <button class="btn b" type="submit" id="send">Отправить заявку<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></button>
+   <button class="btn b" type="submit" id="send">Подготовить заявку<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></button>
+   <p class="hint">Соберём готовое сообщение, вы отправите его в WhatsApp.</p>
    <div class="ok" id="ok" role="status"></div>
   </form>
  </div>
@@ -300,6 +332,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 
 <footer><span class="mono">© <span id="yr"></span> ТурбоГУР</span><span>Ремонт турбокомпрессоров и ГУР грузовых автомобилей</span><a class="mono" href="#top">Наверх ↑</a></footer>
 </div>
+<nav class="dock" aria-label="Быстрая связь"><a class="btn b" href="tel:+79000000000"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Позвонить</a><a class="btn wa" href="https://wa.me/79000000000">WhatsApp</a></nav>
 
 <script>
 {
@@ -396,6 +429,7 @@ $('f').addEventListener('submit',e=>{
  const a=document.createElement('a');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;a.textContent='открыть WhatsApp';
  ok.append(a,document.createTextNode(' или позвоните: +7 900 000-00-00.'));
  ok.classList.add('show');
+ ok.scrollIntoView({block:'nearest',behavior:smooth()});
 });
 }
 </script>
